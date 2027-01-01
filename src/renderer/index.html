@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https:; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Presence</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Presence</h1>
+          <div class="conn" id="connBox">
+            <span class="dot disconnected" id="connDot"></span>
+            <span id="connText">Disconnected</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings" aria-pressed="false" type="button">
+          <svg class="i-gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+          <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+
+      <main class="scroll">
+        <button class="setup" id="setupBanner" type="button" hidden>
+          <strong>Add your Application ID</strong>
+          <span>Discord needs one before anything shows up.</span>
+        </button>
+
+        <!-- LIVE PREVIEW -->
+        <section class="preview" aria-label="Preview">
+          <div class="rp-tag" id="pvTag">Playing</div>
+          <div class="rp-body">
+            <div class="rp-images">
+              <div class="rp-art">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>
+                <img class="rp-large placeholder" id="pvLarge" alt="" />
+              </div>
+              <img class="rp-small" id="pvSmall" alt="" hidden />
+            </div>
+            <div class="rp-text">
+              <div class="rp-name" id="pvName">Application</div>
+              <div class="rp-line" id="pvDetails"></div>
+              <div class="rp-line" id="pvState"></div>
+              <div class="rp-line" id="pvLyric"></div>
+              <div class="rp-line rp-time" id="pvTime"></div>
+            </div>
+          </div>
+          <div class="rp-buttons" id="pvButtons"></div>
+        </section>
+
+        <!-- EDITOR -->
+        <section class="form" id="formSection">
+          <div class="lucid">
+            <label class="check"><input type="checkbox" id="lucidOn" /><strong>Show what lucid is playing</strong></label>
+            <label class="check" id="lucidLyricsRow" hidden><input type="checkbox" id="lucidLyrics" /><span>Lyrics, updated about every 10 seconds</span></label>
+            <small class="hint" id="lucidText" role="status" hidden></small>
+          </div>
+          <div class="seg own" role="group" aria-label="Activity type">
+            <button type="button" data-type="playing">Playing</button>
+            <button type="button" data-type="listening">Listening</button>
+            <button type="button" data-type="watching">Watching</button>
+            <button type="button" data-type="competing">Competing</button>
+          </div>
+          <select id="activityType" hidden>
+            <option value="playing">Playing</option>
+            <option value="listening">Listening</option>
+            <option value="watching">Watching</option>
+            <option value="competing">Competing</option>
+          </select>
+
+          <label class="field own"><span>Details</span><input id="details" maxlength="128" placeholder="What you’re doing" /></label>
+          <label class="field own"><span>State</span><input id="state" maxlength="128" placeholder="A second line" /></label>
+
+          <details class="group">
+            <summary>Images</summary>
+            <div class="group-body">
+              <div class="row2">
+                <label class="field"><span>Large image</span><input id="largeImage" placeholder="Asset key or URL" /></label>
+                <label class="field"><span>Hover text</span><input id="largeText" maxlength="128" /></label>
+              </div>
+              <div class="row2">
+                <label class="field"><span>Small image</span><input id="smallImage" placeholder="Asset key or URL" /></label>
+                <label class="field"><span>Hover text</span><input id="smallText" maxlength="128" /></label>
+              </div>
+              <small class="hint bad" id="imageHint" role="status" hidden>A picture needs an address that starts with https://, or an asset key.</small>
+            </div>
+          </details>
+
+          <details class="group own">
+            <summary>Timer and party</summary>
+            <div class="group-body">
+              <label class="field">
+                <span>Timer</span>
+                <select id="tsMode">
+                  <option value="none">None</option>
+                  <option value="elapsed">Time elapsed</option>
+                  <option value="countdown">Countdown</option>
+                </select>
+              </label>
+              <div class="field inline" id="elapsedRow" hidden>
+                <button class="btn" id="startNow" type="button">Start now</button>
+                <span class="hint" id="elapsedInfo"></span>
+              </div>
+              <label class="field" id="countdownRow" hidden>
+                <span>Ends in (minutes)</span>
+                <input id="tsDuration" type="number" min="1" step="1" value="30" />
+              </label>
+              <div class="row2">
+                <label class="field"><span>Party size</span><input id="partySize" type="number" min="0" step="1" placeholder="0" /></label>
+                <label class="field"><span>Party max</span><input id="partyMax" type="number" min="0" step="1" placeholder="0" /></label>
+              </div>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary>Link buttons</summary>
+            <div class="group-body">
+              <div class="row2">
+                <label class="field"><span>First label</span><input id="btn1label" maxlength="31" /></label>
+                <label class="field"><span>Link</span><input id="btn1url" placeholder="https://" /></label>
+              </div>
+              <div class="row2">
+                <label class="field"><span>Second label</span><input id="btn2label" maxlength="31" /></label>
+                <label class="field"><span>Link</span><input id="btn2url" placeholder="https://" /></label>
+              </div>
+              <small class="hint bad" id="linkHint" role="status" hidden>A link needs its whole address, like https://example.com.</small>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary>Presets</summary>
+            <div class="group-body">
+              <div class="row-add">
+                <input id="presetName" placeholder="Name this setup" aria-label="Preset name" />
+                <button class="btn" id="savePreset" type="button">Save</button>
+              </div>
+              <div class="row-add">
+                <select id="presetList" aria-label="Load preset"><option value="">Load preset…</option></select>
+                <button class="btn" id="deletePreset" type="button">Delete</button>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="form settings" id="settingsSection" hidden>
+          <label class="field">
+            <span>Application ID</span>
+            <input id="clientId" placeholder="Paste the number here" inputmode="numeric" autocomplete="off" aria-describedby="idHint" />
+            <small class="hint bad" id="idHint" role="alert" hidden>That isn’t an Application ID. It’s a number with 17 to 20 digits.</small>
+            <small class="hint">From discord.com/developers/applications: New Application, then copy its ID. It doesn’t need to be a bot.</small>
+          </label>
+          <button class="btn" id="portalBtn" type="button">Open Discord’s application page</button>
+          <label class="field">
+            <span>Name shown on Discord</span>
+            <input id="appName" placeholder="Leave empty to use the application’s name" />
+            <small class="hint">Press Apply after changing it. If Discord ignores it, rename the application instead.</small>
+          </label>
+          <label class="check"><input type="checkbox" id="launchAtLogin" /><span>Launch at login</span></label>
+          <button class="btn" id="reconnectBtn" type="button">Reconnect to Discord</button>
+        </section>
+      </main>
+
+      <footer class="actions">
+        <button class="btn danger" id="clearBtn" type="button">Clear</button>
+        <button class="btn primary" id="applyBtn" type="button">Apply</button>
+      </footer>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

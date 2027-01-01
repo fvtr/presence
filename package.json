@@ -1,0 +1,103 @@
+{
+  "name": "discord-presence-editor",
+  "productName": "Presence",
+  "version": "0.3.0",
+  "description": "A small tray app that edits your Discord Rich Presence",
+  "author": "fvtr",
+  "license": "MIT",
+  "homepage": "https://github.com/fvtr/presence#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fvtr/presence.git"
+  },
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.mjs\"",
+    "smoke": "npm run build && electron test/smoke.cjs",
+    "licences": "node scripts/licences.mjs",
+    "dist:mac": "npm run build && electron-builder --mac --publish never",
+    "dist:win": "npm run build && electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "@xhayper/discord-rpc": "^1.5.1",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "minimatch@^9.0.0": "^11.0.33",
+    "minimatch@^10.0.0": "^11.0.33",
+    "app-builder-lib": {
+      "semver": "^7.8.6"
+    },
+    "tar": "^8.2.4"
+  },
+  "build": {
+    "appId": "com.future.presence",
+    "productName": "Presence",
+    "publish": null,
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "!**/*.map",
+      "!**/*.d.ts",
+      "!**/*.d.mts",
+      "!**/*.d.cts",
+      "!node_modules/undici/docs",
+      "!node_modules/undici/types"
+    ],
+    "extraFiles": [
+      "LICENSE",
+      "THIRD-PARTY.txt"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.png",
+      "extendInfo": {
+        "LSUIElement": 1
+      },
+      "identity": "-"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "artifactName": "Presence-${version}-setup.exe",
+      "differentialPackage": false
+    }
+  }
+}
