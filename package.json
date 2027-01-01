@@ -3,7 +3,7 @@
   "productName": "Presence",
   "version": "0.3.0",
   "description": "A small tray app that edits your Discord Rich Presence",
-  "author": "fvtr",
+  "author": "fvtr <contact@fvtvrc.com> (https://fvtvrc.com)",
   "license": "MIT",
   "homepage": "https://github.com/fvtr/presence#readme",
   "repository": {
